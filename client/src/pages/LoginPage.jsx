@@ -1,13 +1,22 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "../contexts/authentication";
 
 function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+
+  const { login } = useAuth();
 
   const handleSubmit = (event) => {
     event.preventDefault();
     // 🐨 Todo: Exercise #4
     //  นำ Function `login` ใน AuthContext มา Execute ใน Event Handler ตรงนี้
+    login({
+      username,
+      password,
+    });
   };
 
   return (
@@ -47,6 +56,9 @@ function LoginPage() {
 
         <div className="form-actions">
           <button type="submit">Login</button>
+          <button type="button" onClick={() => navigate("/register")}>
+            Go to Register
+          </button>
         </div>
       </form>
     </div>
